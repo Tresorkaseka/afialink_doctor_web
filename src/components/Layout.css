@@ -1,0 +1,191 @@
+/* Layout Container */
+.layout-container {
+    display: flex;
+    min-height: 100vh;
+    background: #f8fafc;
+    position: relative;
+}
+
+/* Mobile Header */
+.mobile-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    z-index: 200;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.menu-toggle {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    border: none;
+    border-radius: 12px;
+    color: #0f172a;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.menu-toggle:hover {
+    background: #e2e8f0;
+}
+
+.menu-toggle:active {
+    transform: scale(0.95);
+}
+
+.mobile-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mobile-logo-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.mobile-logo-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: #4A90E2;
+    letter-spacing: -0.5px;
+}
+
+.mobile-header-spacer {
+    width: 44px;
+}
+
+/* Sidebar Overlay */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 250;
+    animation: fadeIn 0.2s ease;
+    backdrop-filter: blur(2px);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Main Content - Desktop */
+.main-content {
+    flex: 1;
+    margin-left: 260px;
+    padding: 0;
+    overflow-y: auto;
+    min-height: 100vh;
+    transition: margin-left 0.3s ease;
+}
+
+/* Main Content - Mobile (via JS class) */
+.main-content.mobile {
+    margin-left: 0;
+    padding-top: 64px;
+}
+
+.content-wrapper {
+    width: 100%;
+    min-height: 100%;
+}
+
+/* ===== CSS-ONLY RESPONSIVE FALLBACK ===== */
+/* These rules apply via CSS media queries regardless of JS state */
+
+/* Tablet & Below - CSS Fallback */
+@media (max-width: 1023px) {
+
+    /* Force sidebar hidden via CSS when JS hasn't loaded yet */
+    .sidebar:not(.open) {
+        transform: translateX(-100%) !important;
+    }
+
+    /* Adjust main content */
+    .main-content {
+        margin-left: 0 !important;
+    }
+
+    /* When layout hasn't initialized yet, show mobile-like layout */
+    .layout-container:not(.is-desktop):not(.is-mobile) .main-content {
+        margin-left: 0;
+        padding-top: 64px;
+    }
+}
+
+/* Desktop - ensure sidebar is visible */
+@media (min-width: 1024px) {
+    .sidebar {
+        transform: translateX(0) !important;
+    }
+
+    .main-content {
+        margin-left: 260px;
+        padding-top: 0;
+    }
+
+    .mobile-header {
+        display: none !important;
+    }
+
+    .sidebar-overlay {
+        display: none !important;
+    }
+}
+
+/* Mobile - ensure proper spacing */
+@media (max-width: 768px) {
+
+    .main-content.mobile,
+    .layout-container.is-mobile .main-content {
+        padding-top: 64px;
+    }
+
+    .content-wrapper {
+        padding: 0;
+    }
+}
+
+/* Additional small mobile adjustments */
+@media (max-width: 480px) {
+    .mobile-header {
+        padding: 0 12px;
+    }
+
+    .menu-toggle {
+        width: 40px;
+        height: 40px;
+    }
+
+    .mobile-logo-text {
+        font-size: 16px;
+    }
+
+    .mobile-logo-img {
+        width: 32px;
+        height: 32px;
+    }
+}
